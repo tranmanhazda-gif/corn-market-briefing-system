@@ -9,5 +9,16 @@
     "bearish": "Price already up ~60 cents since June 30 - may be due for a pullback; the afternoon dip shows real two-way trading",
     "opinion": "",
     "confidence": "8/10"
+  },
+  {
+    "date": "2026-08-12",
+    "close_price": "481.00",
+    "change": "+0.052%",
+    "guess": "The trend shows bullish  from 459.5 low to 481 rn. So im honest gut guess is that at first the future price was at 462-464 but then it accelerate to 481. i feel like at first theres people who are betting on shorts but then it doesn't go down as anticipated and started to go up rapidly and scared those pp out which decided to buy back the corn futures becasue they are losing m.oney by selling them which even cause the price of the corn to increase even more.",
+    "actual": "Today was the August WASDE report. Today's WASDE was bullish (rising price) for corn because USDA cut yield and ending stocks while raising exports, making the U.S. balance sheet tighter despite another enormous crop. \nCorn supply\n- Yield estimate went down\n- Less corn produced per acre\n\nCorn demand\n- Exports went up\n- More corn is expected to leave the U.S.\n\nLess available corn + more corn being used/exported = less leftover corn => ending stocks fell, making the balance sheet tighter. ",
+    "bullish": "Ending stock tighter: less corn relatively to the demand => causing the price to increase",
+    "bearish": "N/A",
+    "opinion": "Im expecting some pullback tmr",
+    "confidence": "6"
   }
 ]
