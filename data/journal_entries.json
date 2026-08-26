@@ -20,5 +20,17 @@
     "bearish": "N/A",
     "opinion": "Im expecting some pullback tmr",
     "confidence": "6"
+  },
+  {
+    "date": "2026-08-17",
+    "close_price": "489.50",
+    "change": "+0.46%",
+    "guess": "Closed at 489.5, higher than its open but a bit lower than its high. Market moving upward most of the time. Prolly something bullish that affect the supply or demand. Could be tighter supply due to weather condition, which makes ending stocks fall and potentially increase the price.",
+    "actual": "Heavy rain hit central Illinois and Indiana especially hard, with some areas seeing over 6 inches in a week, raising concerns about localized flooding corn.",
+    "bullish": "Export sales ending AUG 13 was more than expectation.",
+    "bearish": "USDA raised harvested corn acreage to 88.6 million acres from 87.4 million",
+    "opinion": "",
+    "predicted_direction": "Up",
+    "confidence": "8"
   }
 ]
