@@ -36,7 +36,7 @@ I'm an Agricultural Business & Management student at NC State University pursuin
 - **Fundamentals:** USDA WASDE reports (usda.gov)
 
 ## Project Structure
-corn-market-briefing-system/
+cStorn-market-briefing-system/
 ├── dashboard/
 │   └── app.py                  # Streamlit dashboard
 ├── data/

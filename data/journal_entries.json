@@ -32,5 +32,17 @@
     "opinion": "",
     "predicted_direction": "Up",
     "confidence": "8"
+  },
+  {
+    "date": "2026-08-28",
+    "close_price": "5.3350",
+    "change": "+0.52%",
+    "guess": "The more close price is closer to the high, the more bullish it is but what im seeing here is 5.3350 at close and the high was 5.4125. It is still pretty bullish because the diff between high and low is not that great. ",
+    "actual": "December futures pushed above $5.40 overnight, marking a seventh gain in the past eight days, and futures have climbed over 82 cents (18%) off mid-August lows",
+    "bullish": "Pro Farmer Crop Tour estimated the national corn yield at just 173.2 bu/acre, well below USDA's 180.7 bu/acre forecast, which tighter the supply and push the price higher if the demand remains steady.",
+    "bearish": "Brazil's 2026/27 production forecast was raised to 145.6 MMT, well above USDA's 139 MMT estimate.",
+    "opinion": "SInce the production is lower, i think the price would be higher.",
+    "predicted_direction": "Up",
+    "confidence": "7"
   }
 ]
