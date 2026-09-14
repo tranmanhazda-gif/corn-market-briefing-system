@@ -84,7 +84,15 @@ def parse_to_tracker_row(csv_path: str, marketing_year: str = "2026/27"):
     for _, r in corn_us.iterrows():
         col_name = ATTRIBUTE_MAP.get(r["Attribute"])
         if col_name:
-            row[col_name] = r["Value"]
+            value = r["Value"]
+            # wasde_tracker.csv stores stocks/use/production columns in BILLION
+            # bushels (the "_bb" suffix), but USDA's raw file reports these in
+            # MILLION bushels. Divide by 1000 to match the tracker's existing
+            # convention. Yield (bushels/acre) and planted acres (million acres)
+            # are NOT bushel-count columns, so they're left unconverted.
+            if col_name not in ("yield_bpa", "planted_acres_ma"):
+                value = value / 1000
+            row[col_name] = value
 
     row["notes"] = f"Auto-pulled from USDA WASDE-{corn_us['WasdeNumber'].iloc[0]}"
     return row
