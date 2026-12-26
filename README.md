@@ -2,7 +2,7 @@
 
 A Python and Streamlit dashboard built around one question: if I were a junior grain merchandiser arriving at 8:00 AM, how could I understand today's corn market in under five minutes?
 
-![Dashboard Overview](screenshots/dashboard_overview.png)
+![Dashboard Overview](screenshots/dashboard_dec2026.png)
 
 ## What it does
 
