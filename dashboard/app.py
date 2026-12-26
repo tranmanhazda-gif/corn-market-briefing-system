@@ -21,10 +21,10 @@ def get_live_quote():
     ticker = yf.Ticker("ZC=F")
     info = ticker.fast_info
     return {
-        "last_price": info["last_price"],
-        "previous_close": info["previous_close"],
-        "day_high": info["day_high"],
-        "day_low": info["day_low"],
+        "last_price": info["last_price"] / 100,  # cents to dollars
+        "previous_close": info["previous_close"] / 100,  # cents to dollars
+        "day_high": info["day_high"] / 100,  # cents to dollars
+        "day_low": info["day_low"] / 100,  # cents to dollars
         "last_volume": info["last_volume"],
         "fetched_at": datetime.now().strftime("%Y-%m-%d %I:%M:%S %p"),
     }
@@ -33,6 +33,11 @@ def get_live_quote():
 # via the pipeline scripts - moving averages don't need to be live)
 data = pd.read_csv("data/processed/corn_futures_indicators.csv",
                     index_col="Date", parse_dates=True)
+
+# CBOT corn is quoted in cents per bushel (518.75 = $5.1875).
+# Convert the price columns to dollars so every "$" on screen is correct.
+price_columns = ["Open", "High", "Low", "Close", "MA_20", "MA_50", "MA_100"]
+data[price_columns] = data[price_columns] / 100
 
 # Historical row - last COMPLETED session, used for MAs/volatility only
 latest = data.iloc[-1]
@@ -61,23 +66,23 @@ try:
 
     col1.metric(
         label="Live Price",
-        value=f"${quote['last_price']:.2f}",
+        value=f"${quote['last_price']:.4f}",
         delta=f"{live_change_pct:.2f}%"
     )
 
     col2.metric(
-        label="Day High / Low",
-        value=f"${quote['day_high']:.2f} / ${quote['day_low']:.2f}"
+        label="Day High / Low ($/bu)",
+        value=f"{quote['day_high']:.4f} / {quote['day_low']:.4f}"
     )
 
     col3.metric(
         label="20-Day MA",
-        value=f"${latest['MA_20']:.2f}"
+        value=f"${latest['MA_20']:.4f}"
     )
 
     col4.metric(
         label="50-Day MA",
-        value=f"${latest['MA_50']:.2f}"
+        value=f"${latest['MA_50']:.4f}"
     )
 
     st.caption(f"Live price as of {quote['fetched_at']} · refreshes automatically every 60s")
@@ -87,16 +92,16 @@ except Exception as e:
     col1, col2, col3, col4 = st.columns(4)
     col1.metric(
         label="Close Price (last session)",
-        value=f"${latest['Close']:.2f}",
+        value=f"${latest['Close']:.4f}",
         delta=f"{latest['Daily_Return']:.2f}%"
     )
     col2.metric(label="Volume", value=f"{int(latest['Volume']):,}")
-    col3.metric(label="20-Day MA", value=f"${latest['MA_20']:.2f}")
-    col4.metric(label="50-Day MA", value=f"${latest['MA_50']:.2f}")
+    col3.metric(label="20-Day MA", value=f"${latest['MA_20']:.4f}")
+    col4.metric(label="50-Day MA", value=f"${latest['MA_50']:.4f}")
 
 st.metric(
     label="100-Day MA",
-    value=f"${latest['MA_100']:.2f}"
+    value=f"${latest['MA_100']:.4f}"
 ) 
 st.header("Price Charts")
 
@@ -110,7 +115,7 @@ generally reflects an uptrend; a break below it can signal weakening momentum.
 st.image("figures/volume.png")
 st.markdown("""
 **What this tells a trader:** volume shows whether a price move has real conviction
-behind it. A sharp price move on unusually low volume (like the most recent bar above)
+behind it. A sharp price move on unusually low volume
 is a signal to be cautious rather than assume the move will continue.
 """)
 st.info("📊 The full USDA WASDE Tracker, including historical trend charts, has moved to its own page. Use the sidebar to open **WASDE Tracker**.")
@@ -130,7 +135,9 @@ with open("data/journal_entries.json", "r") as f:
 if entries:
     latest = entries[-1]
     st.subheader(f"📅 {latest['date']}")
-    st.write(f"**Close Price:** ${latest['close_price']} | **Change:** {latest['change']}")
+    close = float(latest['close_price'])
+    close = close / 100 if close > 100 else close  # older entries were typed in cents
+    st.write(f"**Close Price:** ${close:.4f} | **Change:** {latest['change']}")
     st.write(f"**My guess before checking news:** {latest['guess']}")
     st.write(f"**What actually happened:** {latest['actual']}")
     st.write(f"**Bullish factors:** {latest['bullish']}")
@@ -148,7 +155,7 @@ st.divider()
 with st.expander("➕ Add Today's Entry"):
     with st.form("new_entry_form"):
         entry_date = st.date_input("Date", value=date.today())
-        close_price = st.text_input("Close Price ($)")
+        close_price = st.text_input("Close Price ($/bu, for example 4.4575)")
         change = st.text_input("Change (%)")
         guess = st.text_area("My guess before checking news")
         actual = st.text_area("What actually happened")

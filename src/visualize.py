@@ -8,6 +8,8 @@ def plot_price_with_ma(input_path="data/processed/corn_futures_indicators.csv",
     This is the primary 'is the trend up or down' chart a trader checks first.
     """
     data = pd.read_csv(input_path, index_col="Date", parse_dates=True)
+    price_columns = ["Close", "MA_20", "MA_50", "MA_100"]
+    data[price_columns] = data[price_columns] / 100  # cents to dollars
 
     plt.figure(figsize=(12, 6))
     plt.plot(data.index, data["Close"], label="Close Price", linewidth=1.5, color="black")
@@ -17,7 +19,7 @@ def plot_price_with_ma(input_path="data/processed/corn_futures_indicators.csv",
 
     plt.title("Corn Futures (ZC=F) — Price with Moving Averages")
     plt.xlabel("Date")
-    plt.ylabel("Price (cents per bushel)")
+    plt.ylabel("Price ($ per bushel)")
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()

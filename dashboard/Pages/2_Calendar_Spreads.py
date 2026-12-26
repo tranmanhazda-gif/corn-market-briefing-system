@@ -20,11 +20,11 @@ of which way futures are trending.
 # Dict order below IS chronological order - used to detect if the user picks
 # a "nearby" month that's actually later than the "deferred" month.
 CONTRACTS = {
-    "Sep 2026 (ZCU26)": "ZCU26.CBT",
-    "Dec 2026 (ZCZ26)": "ZCZ26.CBT",
     "Mar 2027 (ZCH27)": "ZCH27.CBT",
     "May 2027 (ZCK27)": "ZCK27.CBT",
     "Jul 2027 (ZCN27)": "ZCN27.CBT",
+    "Sep 2027 (ZCU27)": "ZCU27.CBT",
+    "Dec 2027 (ZCZ27)": "ZCZ27.CBT",
 }
 MONTH_ORDER = list(CONTRACTS.keys())
 

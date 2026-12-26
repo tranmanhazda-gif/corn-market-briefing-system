@@ -4,3 +4,4 @@ matplotlib
 yfinance
 jupyter
 streamlit
+requests

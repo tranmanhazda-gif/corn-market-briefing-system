@@ -1,3 +1,4 @@
+import os
 import yfinance as yf
 import pandas as pd
 
@@ -21,5 +22,6 @@ if __name__ == "__main__":
     print(corn_data.head())
     print(f"\nTotal rows downloaded: {len(corn_data)}")
 
+    os.makedirs("data/raw", exist_ok=True)
     corn_data.to_csv("data/raw/corn_futures_raw.csv")
     print("Saved to data/raw/corn_futures_raw.csv")
